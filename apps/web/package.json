@@ -12,7 +12,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "1.48.0",
+    "@cloudflare/vite-plugin": "1.51.0",
     "@react-router/cloudflare": "8.3.0",
     "@react-router/dev": "8.3.0",
     "@starter/contracts": "workspace:*",
