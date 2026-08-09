@@ -1,0 +1,22 @@
+node_modules
+.pnpm-store
+.tools
+.turbo
+.wrangler
+.dev.vars
+.env*
+!.env.example
+dist
+build
+.react-router
+coverage
+.DS_Store
+*.sqlite
+.freebuff
+
+# Cloudflare credentials and local simulations
+.env
+.env.*
+!.env.example
+.wrangler/
+.cloudflare.env

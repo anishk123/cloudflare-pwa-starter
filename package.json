@@ -1,0 +1,40 @@
+{
+  "name": "cloudflare-pwa-starter",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "create:app": "node scripts/create-app.mjs",
+    "configure": "node scripts/configure-app.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:watch": "node scripts/dev.mjs --watch",
+    "dev:web": "pnpm --filter @starter/web dev",
+    "dev:api": "pnpm --filter @starter/api dev",
+    "dev:jobs": "pnpm --filter @starter/jobs dev",
+    "build": "turbo build",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "format:check": "prettier --check .",
+    "verify": "pnpm template:check && pnpm format:check && pnpm test:coverage && pnpm typecheck && pnpm build && pnpm template:smoke",
+    "cf:whoami": "pnpm exec wrangler whoami",
+    "cf:provision": "node scripts/cloudflare/provision.mjs",
+    "cf:migrate": "pnpm --filter @starter/api db:migrate:remote",
+    "cf:deploy": "node scripts/cloudflare/deploy.mjs",
+    "test:coverage": "turbo test:coverage",
+    "template:check": "node scripts/check-template.mjs",
+    "template:smoke": "node scripts/smoke-generator.mjs",
+    "contracts:check": "pnpm --filter @starter/contracts test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260702.1",
+    "prettier": "3.9.6",
+    "turbo": "2.10.7",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10",
+    "@vitest/coverage-v8": "4.1.10"
+  },
+  "version": "0.2.1",
+  "engines": {
+    "node": ">=22.22.0",
+    "pnpm": ">=10.14.0"
+  }
+}

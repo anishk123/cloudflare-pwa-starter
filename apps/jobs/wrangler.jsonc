@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cloudflare-pwa-starter-jobs",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "starter-db", "database_id": "REPLACE_WITH_D1_DATABASE_ID" }],
+  "r2_buckets": [{ "binding": "ATTACHMENTS", "bucket_name": "starter-attachments" }],
+  "queues": {
+    "consumers": [
+      {
+        "queue": "starter-jobs",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "starter-jobs-dlq"
+      }
+    ]
+  }
+}

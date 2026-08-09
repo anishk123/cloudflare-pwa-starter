@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cloudflare-pwa-starter-web",
+  "compatibility_date": "2026-07-29",
+  "main": "./workers/app.ts",
+  "services": [{ "binding": "API", "service": "cloudflare-pwa-starter-api" }],
+  "assets": { "directory": "./build/client", "binding": "ASSETS" }
+}
